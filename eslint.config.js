@@ -1,12 +1,16 @@
 import js from "@eslint/js";
-import pluginVue from 'eslint-plugin-vue';
+import pluginVue from "eslint-plugin-vue";
+import globals from "globals";
 
 export default [
   js.configs.recommended,
-  ...pluginVue.configs['flat/recommended'],
+  ...pluginVue.configs["flat/recommended"],
   {
+    languageOptions: {
+      globals: globals.browser,
+    },
     rules: {
-        "max-len": "off"
-    }
-  }
+      "max-len": "off",
+    },
+  },
 ];
