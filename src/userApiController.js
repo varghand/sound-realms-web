@@ -1,9 +1,10 @@
+import config from "./config";
 import profileController from "./profileController";
 
 const helpers = {
   async getUnlockedContent() {
     const user = await profileController.getCurrentUser();
-    const response = await fetch("/api/unlocked-content", {
+    const response = await fetch(config.api.unlockedContentUrl, {
       method: "GET",
       headers: {
         Accept: "application/json",
@@ -21,7 +22,7 @@ const helpers = {
   },
   async useActivationCode(activationCode) {
     const user = await profileController.getCurrentUser();
-    const response = await fetch("/api/use-code", {
+    const response = await fetch(config.api.activationCodeUrl, {
       method: "POST",
       headers: {
         Accept: "application/json",
