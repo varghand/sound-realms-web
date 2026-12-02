@@ -130,7 +130,7 @@ const routes = [
     component: Cancel,
     meta: { title: "Checkout paused | Sound Realms" },
   },
-  { path: "/jobs", component: Jobs },
+  { path: "/jobs", component: Jobs, meta: { title: "Jobs | Sound Realms" } },
 
   {
     path: "/checkout/:id",
