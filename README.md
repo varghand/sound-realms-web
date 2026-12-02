@@ -9,7 +9,7 @@ yet moved to Shopify. The public website and shop live at
 Legacy content URLs on `web.soundrealms.com` permanently redirect to their
 current Shopify equivalents.
 
-The live version runs on Node v. 20 – this is configurable on [Netlify](https://app.netlify.com/sites/sound-realms).
+Netlify builds with `npm run build` and publishes `dist`, as declared in `netlify.toml`. The Node version is pinned in `.nvmrc` and `netlify.toml` and matches CI (Node 24). Redirects live in `public/_redirects`.
 
 ## Project setup
 ```
