@@ -1,0 +1,7 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Keep in step with .nvmrc and .github/workflows/ci.yml.
+  NODE_VERSION = "24"
