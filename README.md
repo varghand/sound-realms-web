@@ -11,6 +11,16 @@ current Shopify equivalents.
 
 Netlify builds with `npm run build` and publishes `dist`, as declared in `netlify.toml`. The Node version is pinned in `.nvmrc` and `netlify.toml` and matches CI (Node 24). Redirects live in `public/_redirects`.
 
+## Configuration
+
+API endpoints and Cognito IDs live in `src/config.js` and can be overridden with
+Vite env vars at build time (see `.env.example`). Defaults are the production
+values, so no env vars are needed for production deploys. For staging or a
+Netlify deploy context, set any of `VITE_API_CHECKOUT_URL`,
+`VITE_API_UNLOCKED_CONTENT_URL`, `VITE_API_ACTIVATION_CODE_URL`,
+`VITE_COGNITO_USER_POOL_CLIENT_ID`, `VITE_COGNITO_USER_POOL_ID` and
+`VITE_COGNITO_REGION`.
+
 ## Project setup
 ```
 npm ci

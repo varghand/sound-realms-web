@@ -5,6 +5,7 @@ import { createStore } from "vuex";
 import VuexPersistence from "vuex-persist";
 import App from "./App.vue";
 import router from "./router";
+import config from "./config";
 
 import { library } from "@fortawesome/fontawesome-svg-core";
 import {
@@ -19,25 +20,9 @@ library.add(faTrash);
 library.add(faCartShopping);
 library.add(faUserSecret);
 
-// DEV
-// Amplify.configure({
-//   Auth: {
-//     Cognito: {
-//       userPoolClientId: "6rji8tci1r0u5mfdp8iemtvjmn",
-//       userPoolId: "eu-north-1_wScBt5dG1",
-//       region: "eu-north-1",
-//     },
-//   },
-// });
-
-// PROD
 Amplify.configure({
   Auth: {
-    Cognito: {
-      userPoolClientId: "e83tu0ab4amfr4m0uu57co62p",
-      userPoolId: "eu-north-1_pZ63tejOu",
-      region: "eu-north-1",
-    },
+    Cognito: config.cognito,
   },
 });
 
