@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --open",
     "build": "vite build --out-dir dist && cp dist/index.html dist/404.html",
-    "lint": "eslint src"
+    "lint": "eslint src",
+    "test": "vitest run"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "7.3.1",
@@ -27,6 +28,7 @@
     "eslint-plugin-vue": "10.12.1",
     "globals": "17.14.0",
     "sass": "1.108.2",
+    "vitest": "5.1.2",
     "vue-eslint-parser": "10.4.2"
   },
   "browserslist": [
