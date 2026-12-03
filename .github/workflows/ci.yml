@@ -27,3 +27,7 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
+      - name: Install Chromium for accessibility check
+        run: npx playwright install --with-deps chromium
+      - name: Accessibility check (axe)
+        run: npm run a11y

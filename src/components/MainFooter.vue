@@ -8,6 +8,7 @@
         <img
           src="../assets/3_SR_BrandLogo_White.png"
           class="white_logo"
+          alt="Sound Realms"
         >
       </a>
       <p><i><a href="https://soundrealms.com/">RETURN HOME</a></i></p>
@@ -32,6 +33,9 @@ export default {
 <style scoped>
 .white_logo {
   max-height: 100px;
+}
+.soundRealmsStrip a {
+  color: #d9b8e6;
 }
 .footer-wrapper {
   width: 100%;

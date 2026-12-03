@@ -141,6 +141,19 @@ export default {
   color: var(--shop-purple);
 }
 
+.shop-page a.shop-button,
+.shop-page a.shop-button:hover {
+  color: #fff;
+}
+
+.shop-page a.shop-button.secondary {
+  color: var(--shop-ink);
+}
+
+.shop-page a.shop-button.secondary:hover {
+  color: #fff;
+}
+
 .shop-header {
   min-height: 126px;
   padding: 24px clamp(24px, 5vw, 64px);
