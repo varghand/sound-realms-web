@@ -5,3 +5,19 @@
 [build.environment]
   # Keep in step with .nvmrc and .github/workflows/ci.yml.
   NODE_VERSION = "24"
+
+# Keep personal and transactional pages out of search results even if linked.
+[[headers]]
+  for = "/account/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/account"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/checkout/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
