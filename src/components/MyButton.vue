@@ -63,7 +63,7 @@ export default {
 
 <style scoped>
 button {
-  background-color: #a166a0;
+  background-color: #6c3688;
   color: white;
   font-size: 18px;
   text-align: center;
@@ -73,8 +73,7 @@ button {
   margin: 0px 15px;
   font-family: HamletOrNot, Verdana, Georgia, serif;
   cursor: pointer;
-  outline: none;
-  opacity: 0.8;
+  opacity: 1;
   transition: 0.3s;
   box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
 
@@ -85,20 +84,29 @@ button {
   color: black;
 }
 
+.invertedButton:hover {
+  background-color: #6a0000;
+  color: white;
+}
+
 .disabledButton {
   background-color: white;
-  color: gray;
+  color: #767676;
   cursor: auto;
 }
 .disabledButton:hover {
   opacity: 0.8;
   background-color: white;
-  color: gray;
+  color: #767676;
 }
 
 button:hover {
-  opacity: 1;
   background-color: #6a0000;
-  color: #a166a0;
+  color: white;
+}
+
+button:focus-visible {
+  outline: 3px solid #512267;
+  outline-offset: 3px;
 }
 </style>

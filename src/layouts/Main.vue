@@ -2,9 +2,9 @@
   <div class="bg">
     <TopMenu />
     <div id="app">
-      <div id="content">
+      <main id="content">
         <slot />
-      </div>
+      </main>
     </div>
   </div>
 </template>
@@ -53,7 +53,7 @@ export default {
 
 :root {
   --text-color: black;
-  --link-color: #a166a0;
+  --link-color: #6c3688;
   --hover-color: white;
   font-size: 150%;
 }
@@ -151,7 +151,7 @@ span.title {
 }
 
 h1 {
-  color: #a166a0;
+  color: #6c3688;
   font-family: "HamletOrNot";
   font-weight: normal;
 }

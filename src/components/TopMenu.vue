@@ -13,6 +13,7 @@
     ><img
       src="../assets/1_SR_BrandLogo_FullColor.png"
       class="logo"
+      alt="Sound Realms"
     ></a>
     <div class="link-wrapper">
       <a href="https://soundrealms.com/">&lt;&mdash; BACK TO MAIN SITE</a>
