@@ -149,9 +149,22 @@ const router = createRouter({
   routes,
 });
 
+const SITE_URL = "https://web.soundrealms.com";
+
+function setCanonical(path) {
+  let link = document.querySelector('link[rel="canonical"]');
+  if (!link) {
+    link = document.createElement("link");
+    link.rel = "canonical";
+    document.head.appendChild(link);
+  }
+  link.href = `${SITE_URL}${path}`;
+}
+
 router.beforeEach((to) => {
   if (to.meta.title) {
     document.title = to.meta.title;
+    setCanonical(to.path);
   }
   window.scrollTo(0, 0);
 });
