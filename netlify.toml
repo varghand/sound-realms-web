@@ -21,3 +21,18 @@
   for = "/checkout/*"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+# Baseline security headers for every response. Netlify already sends HSTS on
+# custom domains, so it is not repeated here. The CSP is report-only until the
+# account, checkout and leaderboard journeys have been checked with the browser
+# console open; then rename the key to Content-Security-Policy. Frame protection
+# is enforced meanwhile by X-Frame-Options (frame-ancestors is ignored in
+# report-only mode).
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), geolocation=(), microphone=(), payment=()"
+    Content-Security-Policy-Report-Only = "default-src 'self'; base-uri 'self'; connect-src 'self' https://*.execute-api.eu-north-1.amazonaws.com https://cognito-idp.eu-north-1.amazonaws.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; font-src 'self' data: https://shop.soundrealms.com; form-action 'self'; frame-ancestors 'none'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; object-src 'none'; script-src 'self' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'"
