@@ -61,6 +61,18 @@ describe("shopController.checkout", () => {
     expect(location.href).toBe("https://pay.test/session");
   });
 
+  it("redirects when the API responds with 303 and a JSON redirect_url", async () => {
+    fetch.mockResolvedValue({
+      ok: false,
+      status: 303,
+      json: async () => ({ redirect_url: "https://pay.test/session" }),
+    });
+
+    await shopController.checkout(products, "a@b.c");
+
+    expect(location.href).toBe("https://pay.test/session");
+  });
+
   it("throws and does not redirect when the API responds with an error", async () => {
     fetch.mockResolvedValue(jsonResponse({}, false));
 
