@@ -14,6 +14,7 @@
     "@fortawesome/fontawesome-svg-core": "7.3.1",
     "@fortawesome/free-solid-svg-icons": "7.3.1",
     "@fortawesome/vue-fontawesome": "3.3.3",
+    "@sentry/vue": "^11.23.0",
     "@vitejs/plugin-vue": "6.0.11",
     "aws-amplify": "6.22.2",
     "vite": "6.4.5",

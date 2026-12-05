@@ -27,7 +27,9 @@ const helpers = {
     // The backend answers 303 with a JSON body ({ redirect_url }) and no
     // Location header, so response.ok (200-299) is false even on success.
     if (!response.ok && response.status !== 303) {
-      throw new Error("Could not create checkout session");
+      throw new Error(
+        `Could not create checkout session (HTTP ${response.status})`
+      );
     }
     const jsonBody = await response.json();
     const redirectUri = jsonBody.redirect_url;

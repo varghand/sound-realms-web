@@ -20,6 +20,7 @@ Netlify deploy context, set any of `VITE_API_CHECKOUT_URL`,
 `VITE_API_UNLOCKED_CONTENT_URL`, `VITE_API_ACTIVATION_CODE_URL`,
 `VITE_COGNITO_USER_POOL_CLIENT_ID`, `VITE_COGNITO_USER_POOL_ID` and
 `VITE_COGNITO_REGION`.
+Error reporting (Sentry) is off unless `VITE_SENTRY_DSN` is set; `VITE_SENTRY_ENVIRONMENT` is optional.
 
 ## Project setup
 ```

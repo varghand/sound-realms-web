@@ -145,6 +145,7 @@
 <script>
 import ShopPage from "@/shop/components/ShopPage.vue";
 import leaderboardApi from "@/leaderboardApiController";
+import { captureError } from "@/monitoring";
 
 export default {
   name: "FistLeaderboard",
@@ -176,6 +177,7 @@ export default {
         this.nextOffset = leaderboard.nextOffset;
       } catch (error) {
         console.error("Unable to load F.I.S.T. leaderboard", error);
+        captureError(error, "leaderboard");
         this.error = "The leaderboard could not be loaded.";
       } finally {
         this.loading = false;
@@ -196,6 +198,7 @@ export default {
         this.nextOffset = leaderboard.nextOffset;
       } catch (error) {
         console.error("Unable to load more F.I.S.T. scores", error);
+        captureError(error, "leaderboard");
         this.loadMoreError = "More scores could not be loaded.";
       } finally {
         this.loadingMore = false;
