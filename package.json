@@ -16,7 +16,7 @@
     "@fortawesome/vue-fontawesome": "3.3.3",
     "@vitejs/plugin-vue": "6.1.1",
     "aws-amplify": "6.22.2",
-    "vite": "6.4.5",
+    "vite": "8.4.1",
     "vue": "3.5.47",
     "vue-gtag-next": "1.14.0",
     "vue-router": "5.6.1",
