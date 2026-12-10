@@ -252,6 +252,7 @@
 import ShopPage from "@/shop/components/ShopPage.vue";
 import profileController from "@/profileController";
 import userApi from "@/userApiController";
+import { captureError } from "@/monitoring";
 import LoginComponent from "@/components/LoginComponent.vue";
 import products from "@/shop/products";
 
@@ -332,7 +333,8 @@ export default {
       try {
         const unlockedAdventures = await userApi.getUnlockedContent();
         this.$store.commit("setUnlockedAdventures", unlockedAdventures);
-      } catch {
+      } catch (error) {
+        captureError(error, "unlocked-content");
         this.productsError = true;
       } finally {
         this.loadingProducts = false;

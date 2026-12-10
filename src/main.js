@@ -6,6 +6,7 @@ import VuexPersistence from "vuex-persist";
 import App from "./App.vue";
 import router from "./router";
 import config from "./config";
+import { initMonitoring } from "./monitoring";
 
 import { library } from "@fortawesome/fontawesome-svg-core";
 import {
@@ -48,7 +49,10 @@ const store = createStore({
   plugins: [vuexLocal.plugin],
 });
 
-createApp(App)
+const app = createApp(App);
+initMonitoring(app, router);
+
+app
   .use(router)
   .use(store)
   .use(VueGtag, {

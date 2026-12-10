@@ -13,6 +13,11 @@ const config = {
       env.VITE_API_UNLOCKED_CONTENT_URL || "/api/unlocked-content",
     activationCodeUrl: env.VITE_API_ACTIVATION_CODE_URL || "/api/use-code",
   },
+  sentry: {
+    // Empty disables error reporting entirely.
+    dsn: env.VITE_SENTRY_DSN || "",
+    environment: env.VITE_SENTRY_ENVIRONMENT || env.MODE,
+  },
   cognito: {
     userPoolClientId:
       env.VITE_COGNITO_USER_POOL_CLIENT_ID || "e83tu0ab4amfr4m0uu57co62p",

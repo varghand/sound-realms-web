@@ -86,6 +86,7 @@
 import ShopPage from "./components/ShopPage.vue";
 import products from "./products";
 import shopController from "../shopController";
+import { captureError } from "../monitoring";
 
 export default {
   name: "WebShop",
@@ -133,7 +134,8 @@ export default {
       this.loading = true;
       try {
         await shopController.checkout([this.product], this.username);
-      } catch {
+      } catch (error) {
+        captureError(error, "checkout");
         this.error = "We couldn't open the payment page. Please try again.";
         this.loading = false;
       }
