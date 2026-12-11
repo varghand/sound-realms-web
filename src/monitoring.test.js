@@ -7,7 +7,8 @@ vi.mock("@sentry/vue", () => ({
 }));
 
 import * as Sentry from "@sentry/vue";
-import { captureError, initMonitoring } from "./monitoring";
+import { createRouter, createMemoryHistory } from "vue-router";
+import { beforeSend, captureError, initMonitoring } from "./monitoring";
 
 describe("monitoring", () => {
   it("does nothing when no DSN is configured", () => {
@@ -16,5 +17,17 @@ describe("monitoring", () => {
 
     expect(Sentry.init).not.toHaveBeenCalled();
     expect(Sentry.captureException).not.toHaveBeenCalled();
+  });
+
+  it("drops aborted router navigations (Shopify redirects) but keeps real errors", async () => {
+    const router = createRouter({
+      history: createMemoryHistory(),
+      routes: [{ path: "/:p(.*)*", component: {}, beforeEnter: () => false }],
+    });
+    const failure = await router.push("/blogs/news");
+    const event = { event_id: "1" };
+
+    expect(beforeSend(event, { originalException: failure })).toBeNull();
+    expect(beforeSend(event, { originalException: new Error("boom") })).toBe(event);
   });
 });

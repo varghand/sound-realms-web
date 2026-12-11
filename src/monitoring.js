@@ -1,7 +1,16 @@
 import * as Sentry from "@sentry/vue";
+import { isNavigationFailure } from "vue-router";
 import config from "./config";
 
 let enabled = false;
+
+// Legacy URLs are redirected to Shopify by route guards that return false,
+// which vue-router reports as an aborted navigation (an Error with no
+// message). That is expected, not a bug, so don't report it.
+export function beforeSend(event, hint) {
+  if (isNavigationFailure(hint?.originalException)) return null;
+  return event;
+}
 
 // Sentry is opt-in: without VITE_SENTRY_DSN (local dev, previews that don't set
 // it) nothing is initialised and captureError is a no-op.
@@ -16,6 +25,7 @@ export function initMonitoring(app, router) {
     sendDefaultPii: false,
     integrations: [Sentry.browserTracingIntegration({ router })],
     tracesSampleRate: 0.1,
+    beforeSend,
   });
   enabled = true;
 }
