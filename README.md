@@ -22,6 +22,8 @@ Netlify deploy context, set any of `VITE_API_CHECKOUT_URL`,
 `VITE_COGNITO_REGION`.
 Error reporting (Sentry) is off unless `VITE_SENTRY_DSN` is set; `VITE_SENTRY_ENVIRONMENT` is optional.
 
+For monitoring, alerting and rollback steps see [docs/runbook.md](docs/runbook.md).
+
 ## Project setup
 ```
 npm ci
