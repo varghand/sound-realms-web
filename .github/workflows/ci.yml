@@ -11,8 +11,8 @@ permissions:
   contents: read
 
 jobs:
-  test:
-    name: Required CI
+  checks:
+    name: Checks
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -32,3 +32,34 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Accessibility check (axe)
         run: npm run a11y
+
+  secret-scan:
+    name: Secret scan
+    if: github.event_name != 'workflow_dispatch'
+    uses: ./.github/workflows/secret-scan.yml
+    permissions:
+      contents: read
+
+  # The single stable check that branch protection requires. It fails unless
+  # every gate succeeded, so a failing or still-running job cannot be merged past.
+  # New gates are added to `needs` and the checks below; the required check name stays the same.
+  required-ci:
+    name: Required CI
+    needs: [checks, secret-scan]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every gate to succeed
+        env:
+          CHECKS: ${{ needs.checks.result }}
+          SECRET_SCAN: ${{ needs.secret-scan.result }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          echo "checks=$CHECKS secret-scan=$SECRET_SCAN"
+          [ "$CHECKS" = success ] || exit 1
+          if [ "$EVENT" = workflow_dispatch ]; then
+            [ "$SECRET_SCAN" = skipped ]
+          else
+            [ "$SECRET_SCAN" = success ]
+          fi
