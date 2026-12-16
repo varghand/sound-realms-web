@@ -1,5 +1,11 @@
 name: Dependabot auto-merge
 
+# Registers native squash auto-merge on a Dependabot PR only when every changed
+# file is a dependency manifest or lockfile (scripts/check-auto-merge-paths.mjs,
+# tested in scripts/check-auto-merge-paths.test.mjs). Workflow, source and other
+# changes are left for a person to merge. This workflow runs from the default
+# branch and never checks out pull request content.
+
 on:
   workflow_run:
     workflows: ["CI"]
@@ -18,6 +24,11 @@ jobs:
       }}
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts
+          persist-credentials: false
+
       - name: Register squash auto-merge for the tested Dependabot head
         env:
           GH_TOKEN: ${{ github.token }}
@@ -37,6 +48,14 @@ jobs:
             current_sha=$(gh pr view "${pr}" --repo "${REPO}" --json headRefOid --jq '.headRefOid')
             if [ "${current_sha}" != "${HEAD_SHA}" ]; then
               echo "Skipping PR #${pr}: head moved from ${HEAD_SHA} to ${current_sha}"
+              continue
+            fi
+
+            if ! gh api --paginate "repos/${REPO}/pulls/${pr}/files" \
+                --jq '.[] | .filename, (.previous_filename // empty)' |
+                node scripts/check-auto-merge-paths.mjs; then
+              echo "Skipping PR #${pr}: it changes more than dependency files"
+              gh pr merge "${pr}" --repo "${REPO}" --disable-auto || true
               continue
             fi
 
