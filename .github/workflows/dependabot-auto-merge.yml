@@ -1,63 +1,70 @@
 name: Dependabot auto-merge
 
-# Registers native squash auto-merge on a Dependabot PR only when every changed
-# file is a dependency manifest or lockfile (scripts/check-auto-merge-paths.mjs,
-# tested in scripts/check-auto-merge-paths.test.mjs). Workflow, source and other
-# changes are left for a person to merge. This workflow runs from the default
-# branch and never checks out pull request content.
+# Arms native squash auto-merge for Dependabot pull requests, only when every
+# changed file is a dependency manifest or lockfile (scripts/check-auto-merge-paths.mjs).
+# Anything else is left for a person, and auto-merge already registered on such a
+# PR is switched off. The ruleset's required checks decide when GitHub merges.
+#
+# Auto-merge is armed with a GitHub App token (AUTOMERGE_APP_ID and
+# AUTOMERGE_APP_PRIVATE_KEY, stored as Actions AND Dependabot secrets), never
+# GITHUB_TOKEN: a merge attributed to GITHUB_TOKEN does not start push workflows,
+# so the push CI run on master would not run. The maintainer and agents arm their own pull
+# requests (see AGENTS.md). This privileged workflow never checks out or executes
+# pull-request code: only the base commit's guard script.
 
 on:
-  workflow_run:
-    workflows: ["CI"]
-    types: [completed]
+  pull_request_target:
+    branches: [master]
+    types: [opened, reopened, synchronize, ready_for_review, auto_merge_disabled]
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
+
+concurrency:
+  group: dependabot-auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   enable-auto-merge:
+    # GitHub can disable auto-merge itself when a sibling PR merges and changes a
+    # shared lockfile; re-arm then, but only when a bot did it, so a person who turns
+    # it off by hand keeps control.
     if: >-
-      ${{
-        github.event.workflow_run.event == 'pull_request' &&
-        github.event.workflow_run.conclusion == 'success'
-      }}
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.base.ref == 'master' &&
+      github.event.pull_request.draft == false &&
+      (github.event.action != 'auto_merge_disabled' ||
+        github.event.sender.type == 'Bot')
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_REPO: ${{ github.repository }}
+      PR_URL: ${{ github.event.pull_request.html_url }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
       - uses: actions/checkout@v7
         with:
-          sparse-checkout: scripts
+          ref: ${{ github.event.pull_request.base.sha }}
+          sparse-checkout: scripts/check-auto-merge-paths.mjs
+          sparse-checkout-cone-mode: false
           persist-credentials: false
-
-      - name: Register squash auto-merge for the tested Dependabot head
+      - name: Create GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.AUTOMERGE_APP_ID }}
+          private-key: ${{ secrets.AUTOMERGE_APP_PRIVATE_KEY }}
+      - name: Queue native squash merge, for dependency files only
         env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           set -euo pipefail
-
-          prs=$(gh api             -H "Accept: application/vnd.github+json"             "/repos/${REPO}/commits/${HEAD_SHA}/pulls"             --jq '.[] | select(.state == "open") | select(.draft == false) | select(.base.ref == "master") | select(.user.login == "dependabot[bot]") | .number')
-
-          if [ -z "${prs}" ]; then
-            echo "No open Dependabot PR found for ${HEAD_SHA}"
-            exit 0
+          if gh api --paginate "repos/$GH_REPO/pulls/$PR_NUMBER/files" \
+              --jq '.[] | .filename, (.previous_filename // empty)' |
+              node scripts/check-auto-merge-paths.mjs; then
+            gh pr merge "$PR_URL" --repo "$GH_REPO" --auto --squash --match-head-commit "$PR_HEAD_SHA"
+          else
+            echo "Leaving PR #$PR_NUMBER for a manual merge."
+            gh pr merge "$PR_URL" --repo "$GH_REPO" --disable-auto || true
           fi
-
-          for pr in ${prs}; do
-            current_sha=$(gh pr view "${pr}" --repo "${REPO}" --json headRefOid --jq '.headRefOid')
-            if [ "${current_sha}" != "${HEAD_SHA}" ]; then
-              echo "Skipping PR #${pr}: head moved from ${HEAD_SHA} to ${current_sha}"
-              continue
-            fi
-
-            if ! gh api --paginate "repos/${REPO}/pulls/${pr}/files" \
-                --jq '.[] | .filename, (.previous_filename // empty)' |
-                node scripts/check-auto-merge-paths.mjs; then
-              echo "Skipping PR #${pr}: it changes more than dependency files"
-              gh pr merge "${pr}" --repo "${REPO}" --disable-auto || true
-              continue
-            fi
-
-            gh pr merge "${pr}" --repo "${REPO}" --auto --squash --match-head-commit "${HEAD_SHA}"
-          done
