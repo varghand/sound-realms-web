@@ -7,8 +7,23 @@ let enabled = false;
 // Legacy URLs are redirected to Shopify by route guards that return false,
 // which vue-router reports as an aborted navigation (an Error with no
 // message). That is expected, not a bug, so don't report it.
+//
+// vue-gtag-next injects the Google Analytics script and rejects a promise with
+// the script's error Event when it can't load (ad blockers, privacy tools,
+// blocked networks), and nothing catches it. That is an analytics-only failure
+// with no effect on checkout, so don't report it either.
+function isScriptLoadFailure(error) {
+  return (
+    typeof Event !== "undefined" &&
+    error instanceof Event &&
+    error.type === "error" &&
+    error.target?.tagName === "SCRIPT"
+  );
+}
+
 export function beforeSend(event, hint) {
-  if (isNavigationFailure(hint?.originalException)) return null;
+  const error = hint?.originalException;
+  if (isNavigationFailure(error) || isScriptLoadFailure(error)) return null;
   return event;
 }
 

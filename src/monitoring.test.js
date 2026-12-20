@@ -30,4 +30,14 @@ describe("monitoring", () => {
     expect(beforeSend(event, { originalException: failure })).toBeNull();
     expect(beforeSend(event, { originalException: new Error("boom") })).toBe(event);
   });
+
+  it("drops script load failures (blocked analytics) but keeps other Events", () => {
+    const script = { tagName: "SCRIPT" };
+    const loadFailure = new Event("error");
+    Object.defineProperty(loadFailure, "target", { value: script });
+    const event = { event_id: "1" };
+
+    expect(beforeSend(event, { originalException: loadFailure })).toBeNull();
+    expect(beforeSend(event, { originalException: new Event("error") })).toBe(event);
+  });
 });

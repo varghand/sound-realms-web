@@ -389,6 +389,8 @@ export default {
           return "You already have access to this content!";
         case "code_already_used":
           return "This activation code has already been used.";
+        case "too_many_attempts":
+          return "Too many invalid codes entered. Please wait 15 minutes and try again.";
       }
       return "Something went wrong, please try again or contact Sound Realms support at dm@soundrealms.com";
     },
