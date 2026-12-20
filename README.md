@@ -43,3 +43,7 @@ npm run build
 ```
 npm run lint
 ```
+
+## Backend contracts
+
+`contracts/` is a vendored copy of the API and content contracts from `sound-realms-app-backend` (schemas and fixtures, pinned in `contracts/CONTRACTS_SHA`). `src/backendContract.test.js` runs the valid fixtures through the API controllers and checks that the requests this app sends satisfy the request schemas. Do not edit the vendored files; refresh them with `scripts/sync-contracts.sh <backend-sha>` (needs the GitHub CLI with access to the backend repository) and fix any test that then fails.

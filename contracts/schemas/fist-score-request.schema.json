@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sound-realms/contracts/fist-score-request",
+  "title": "POST /report-score[/fist] request",
+  "description": "FIST gold score report. clientTimestamp is optional ISO-8601 with timezone.",
+  "x-contract-version": 1,
+  "type": "object",
+  "required": [
+    "goldScore"
+  ],
+  "properties": {
+    "goldScore": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "clientTimestamp": {
+      "type": "string"
+    }
+  }
+}

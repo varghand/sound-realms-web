@@ -1,0 +1,6 @@
+{
+  "sub": "2a1b3c4d-0000-4000-8000-000000000001",
+  "email": "Test@Example.com",
+  "cognito:username": "testuser",
+  "email_verified": "true"
+}

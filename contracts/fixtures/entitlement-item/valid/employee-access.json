@@ -1,0 +1,11 @@
+{
+  "userId": "staff@example.com",
+  "access": [
+    {
+      "specialAccess": "varghand-employee"
+    }
+  ],
+  "features": [
+    "beta-ui"
+  ]
+}

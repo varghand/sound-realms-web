@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sound-realms/contracts/update-manifest-response",
+  "title": "GET /updates/{adventureId}/{currentVersion} response",
+  "description": "Update manifest consumed by the app's offline-audio updater. updatedFiles lists every file changed after currentVersion; latestVersion/minAppVersion are integers (0 when no updates exist).",
+  "x-contract-version": 1,
+  "type": "object",
+  "required": [
+    "updatedFiles",
+    "latestVersion",
+    "minAppVersion"
+  ],
+  "properties": {
+    "updatedFiles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "latestVersion": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "minAppVersion": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

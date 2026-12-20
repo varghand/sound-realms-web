@@ -1,0 +1,13 @@
+{
+  "adventureId": "fist",
+  "name": "F.I.S.T.",
+  "demoId": "fist_gnoll_demo",
+  "freeDemoAvailable": true,
+  "isReleased": true,
+  "isBeta": false,
+  "isPreOrder": false,
+  "soundtrackAvailable": true,
+  "soundtrackMinAppBuild": 120,
+  "sortOrder": 1,
+  "revision": 4
+}

@@ -1,0 +1,10 @@
+{
+  "adventures": [],
+  "specialItems": [],
+  "expansions": [],
+  "homeBanner": {
+    "enabled": true,
+    "imageUrl": "http://insecure/x.png",
+    "imageVersion": "1"
+  }
+}

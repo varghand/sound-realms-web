@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sound-realms/contracts/redeem-response",
+  "title": "POST /use-code response (activation and IAP)",
+  "description": "Result of redeeming an activation code or an IAP product. 'error' values are stable identifiers: user_already_unlocked, code_already_used, code_revoked, code_not_found.",
+  "x-contract-version": 1,
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "valid",
+        "unlocks"
+      ],
+      "properties": {
+        "valid": {
+          "const": true
+        },
+        "unlocks": {
+          "type": "object",
+          "required": [
+            "type",
+            "id"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "adventure",
+                "specialItem"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "valid",
+        "error"
+      ],
+      "properties": {
+        "valid": {
+          "const": false
+        },
+        "error": {
+          "type": "string"
+        }
+      }
+    }
+  ]
+}

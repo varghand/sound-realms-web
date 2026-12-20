@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sound-realms/contracts/content-catalog-response",
+  "title": "Adventure catalog / content manifest response",
+  "description": "Shared response shape of GET /my-content (authenticated, includes ownership and 'features') and GET /public-content (signed out). Each adventure is an adventure manifest entry; see docs/adventure-catalog.md. Mobile and web clients parse this.",
+  "x-contract-version": 1,
+  "type": "object",
+  "required": [
+    "adventures",
+    "specialItems",
+    "expansions"
+  ],
+  "properties": {
+    "adventures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "adventureId",
+          "isReleased",
+          "isBeta",
+          "sortOrder"
+        ],
+        "properties": {
+          "adventureId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "demoId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "freeDemoAvailable": {
+            "type": "boolean"
+          },
+          "isReleased": {
+            "type": "boolean"
+          },
+          "isBeta": {
+            "type": "boolean"
+          },
+          "isPreOrder": {
+            "type": "boolean"
+          },
+          "soundtrackAvailable": {
+            "type": "boolean"
+          },
+          "soundtrackMinAppBuild": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sortOrder": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "userHasAccess": {
+            "type": "boolean"
+          },
+          "isBetaTester": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "specialItems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "itemId"
+        ],
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "expansions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "expansionId"
+        ],
+        "properties": {
+          "expansionId": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "homeBanner": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "enabled"
+          ],
+          "properties": {
+            "enabled": {
+              "const": false
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "enabled",
+            "imageUrl",
+            "imageVersion"
+          ],
+          "properties": {
+            "enabled": {
+              "const": true
+            },
+            "imageUrl": {
+              "type": "string",
+              "pattern": "^https://[^/\\s]+"
+            },
+            "imageVersion": {
+              "type": "string",
+              "minLength": 1
+            },
+            "actionUrl": {
+              "type": "string",
+              "pattern": "^https://[^/\\s]+"
+            }
+          }
+        }
+      ]
+    },
+    "collectorCardAssets": {
+      "type": "object",
+      "required": [
+        "cards"
+      ],
+      "properties": {
+        "cards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "imageUrl",
+              "imageVersion"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "imageUrl": {
+                "type": "string",
+                "pattern": "^https://[^/\\s]+"
+              },
+              "imageVersion": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

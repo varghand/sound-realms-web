@@ -1,0 +1,16 @@
+{
+  "userId": "test@example.com",
+  "adventures": [
+    {
+      "adventureId": "fist"
+    },
+    {
+      "adventureId": "lw_fod_full"
+    }
+  ],
+  "specialItems": [
+    {
+      "itemId": "magic_sword"
+    }
+  ]
+}

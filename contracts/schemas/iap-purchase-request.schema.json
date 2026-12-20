@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sound-realms/contracts/iap-purchase-request",
+  "title": "POST /use-code request (IAP purchase)",
+  "description": "Body sent by the mobile app after a store purchase. Receipt verification is not yet implemented server-side (see #110); the contract only covers the fields the service reads.",
+  "x-contract-version": 1,
+  "type": "object",
+  "required": [
+    "productId"
+  ],
+  "properties": {
+    "productId": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "adventures": [
+    {
+      "adventureId": "fist",
+      "isBeta": false,
+      "sortOrder": 1
+    }
+  ],
+  "specialItems": [],
+  "expansions": []
+}
