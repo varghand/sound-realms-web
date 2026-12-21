@@ -1,0 +1,10 @@
+{
+  "key": "home-banner",
+  "enabled": true,
+  "imageUrl": "https://assets.soundrealms.com/app/banners/prod/abc.png",
+  "imageVersion": "abc",
+  "actionUrl": "https://soundrealms.com/offer",
+  "revision": 2,
+  "updatedAt": "2026-12-01T10:00:00.000Z",
+  "updatedBy": "admin@example.com"
+}

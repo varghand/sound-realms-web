@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sound-realms/contracts/update-manifest-item",
+  "title": "audio update manifest table item",
+  "description": "DynamoDB item in the update-manifest table (key adventureId + updateNumber). Producer: admin tool audio publishing; consumer: update-checker. minAppVersion is written as a number by the admin tool; older rows hold a numeric string, and the consumer accepts both.",
+  "x-contract-version": 1,
+  "type": "object",
+  "required": [
+    "adventureId",
+    "updateNumber",
+    "updatedFiles"
+  ],
+  "properties": {
+    "adventureId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "updateNumber": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "updatedFiles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "minAppVersion": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "string",
+          "pattern": "^\\d+$"
+        }
+      ]
+    },
+    "batchId": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string"
+    },
+    "createdBy": {
+      "type": "string"
+    },
+    "checksums": {
+      "type": "object"
+    }
+  }
+}

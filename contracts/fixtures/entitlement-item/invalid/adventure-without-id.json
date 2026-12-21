@@ -1,0 +1,8 @@
+{
+  "userId": "test@example.com",
+  "adventures": [
+    {
+      "id": "fist"
+    }
+  ]
+}

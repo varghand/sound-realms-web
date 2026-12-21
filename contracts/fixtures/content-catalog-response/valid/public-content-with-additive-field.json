@@ -1,0 +1,16 @@
+{
+  "adventures": [
+    {
+      "adventureId": "fist",
+      "isReleased": true,
+      "isBeta": false,
+      "sortOrder": 1,
+      "futureField": "ignored-by-old-clients"
+    }
+  ],
+  "specialItems": [],
+  "expansions": [],
+  "homeBanner": {
+    "enabled": false
+  }
+}

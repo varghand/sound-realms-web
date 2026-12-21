@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sound-realms/contracts/entitlement-item",
+  "title": "Unlocked-content (entitlement) item",
+  "description": "One DynamoDB item in the unlocked-content table, keyed by lower-cased email. Written by activation, IAP and Stripe flows via shared/entitlements.py; read by unlocked-content-service.",
+  "x-contract-version": 1,
+  "type": "object",
+  "required": [
+    "userId"
+  ],
+  "properties": {
+    "userId": {
+      "type": "string",
+      "description": "Lower-cased email address"
+    },
+    "adventures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "adventureId"
+        ],
+        "properties": {
+          "adventureId": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "specialItems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "itemId"
+        ],
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "access": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

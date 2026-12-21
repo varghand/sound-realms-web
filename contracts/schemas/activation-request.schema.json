@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sound-realms/contracts/activation-request",
+  "title": "POST /use-code request (activation)",
+  "description": "Body of the activation-code redemption call. Codes are upper-cased server-side.",
+  "x-contract-version": 1,
+  "type": "object",
+  "required": [
+    "activationCode"
+  ],
+  "properties": {
+    "activationCode": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "adventureId": "fist",
+  "updateNumber": 1,
+  "updatedFiles": [
+    "old.json"
+  ],
+  "minAppVersion": "10"
+}

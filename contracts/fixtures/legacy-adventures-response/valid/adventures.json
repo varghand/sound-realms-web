@@ -1,0 +1,17 @@
+{
+  "preOrders": [
+    {
+      "adventureId": "dracula"
+    }
+  ],
+  "availableAdventures": [
+    {
+      "adventureId": "fist"
+    }
+  ],
+  "betaTesting": [
+    {
+      "adventureId": "coc_aatt_demo"
+    }
+  ]
+}

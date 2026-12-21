@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sound-realms/contracts/legacy-adventures-response",
+  "title": "GET /adventures[/ios] legacy response",
+  "description": "Frozen responses for old app versions. Must not change; see available-adventures-service/app.py.",
+  "x-contract-version": 1,
+  "type": "object",
+  "required": [
+    "preOrders",
+    "availableAdventures",
+    "betaTesting"
+  ],
+  "properties": {
+    "preOrders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "adventureId"
+        ],
+        "properties": {
+          "adventureId": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "availableAdventures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "adventureId"
+        ],
+        "properties": {
+          "adventureId": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "betaTesting": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "adventureId"
+        ],
+        "properties": {
+          "adventureId": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

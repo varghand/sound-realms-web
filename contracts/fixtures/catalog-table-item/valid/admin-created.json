@@ -1,0 +1,13 @@
+{
+  "adventureId": "new_adventure",
+  "name": "New adventure",
+  "isReleased": false,
+  "isBeta": false,
+  "isPreOrder": false,
+  "freeDemoAvailable": false,
+  "soundtrackAvailable": false,
+  "sortOrder": 5,
+  "revision": 0,
+  "updatedAt": "2026-12-01T10:00:00.000Z",
+  "updatedBy": "admin@example.com"
+}

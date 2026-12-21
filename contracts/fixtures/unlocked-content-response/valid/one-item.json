@@ -1,0 +1,12 @@
+{
+  "data": [
+    {
+      "userId": "test@example.com",
+      "adventures": [
+        {
+          "adventureId": "fist"
+        }
+      ]
+    }
+  ]
+}

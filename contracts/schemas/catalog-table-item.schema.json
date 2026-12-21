@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sound-realms/contracts/catalog-table-item",
+  "title": "available-content table item (adventure manifest source)",
+  "description": "DynamoDB item in available-content-{stage}. Producer: admin tool (Adventure catalog editor); consumer: unlocked-content-service, which returns every attribute to clients inside content-catalog-response, so extra admin fields (name, revision, updatedAt, updatedBy) reach the app and must stay additive.",
+  "x-contract-version": 1,
+  "type": "object",
+  "required": [
+    "adventureId",
+    "isReleased",
+    "isBeta",
+    "sortOrder"
+  ],
+  "properties": {
+    "adventureId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string"
+    },
+    "demoId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "freeDemoAvailable": {
+      "type": "boolean"
+    },
+    "isReleased": {
+      "type": "boolean"
+    },
+    "isBeta": {
+      "type": "boolean"
+    },
+    "isPreOrder": {
+      "type": "boolean"
+    },
+    "soundtrackAvailable": {
+      "type": "boolean"
+    },
+    "soundtrackMinAppBuild": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sortOrder": {
+      "type": "number"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "updatedAt": {
+      "type": "string"
+    },
+    "updatedBy": {
+      "type": "string"
+    }
+  }
+}

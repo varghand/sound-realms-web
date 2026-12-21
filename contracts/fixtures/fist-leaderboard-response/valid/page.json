@@ -1,0 +1,14 @@
+{
+  "game": "fist",
+  "generatedAt": "2026-12-01T10:00:00.000Z",
+  "entries": [
+    {
+      "rank": 1,
+      "username": "alice",
+      "goldScore": 900,
+      "achievedAt": "2026-11-30T09:00:00.000Z"
+    }
+  ],
+  "hasMore": false,
+  "nextOffset": null
+}

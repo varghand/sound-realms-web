@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sound-realms/contracts/fod-completion-request",
+  "title": "POST /report-score/fod request",
+  "description": "Fortress of Death completion report.",
+  "x-contract-version": 1,
+  "type": "object",
+  "required": [
+    "appBuildNumber"
+  ],
+  "properties": {
+    "appBuildNumber": {},
+    "clientTimestamp": {
+      "type": "string"
+    }
+  }
+}

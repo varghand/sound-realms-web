@@ -1,0 +1,52 @@
+{
+  "adventures": [
+    {
+      "adventureId": "fist",
+      "isReleased": true,
+      "isBeta": false,
+      "isPreOrder": false,
+      "soundtrackAvailable": true,
+      "soundtrackMinAppBuild": 120,
+      "sortOrder": 1,
+      "userHasAccess": true
+    },
+    {
+      "adventureId": "coc_aatt",
+      "demoId": "coc_aatt_demo",
+      "freeDemoAvailable": true,
+      "isReleased": false,
+      "isBeta": true,
+      "sortOrder": 2,
+      "isBetaTester": true,
+      "userHasAccess": true
+    }
+  ],
+  "specialItems": [
+    {
+      "itemId": "magic_sword"
+    }
+  ],
+  "expansions": [
+    {
+      "expansionId": "MELKOCAPS"
+    }
+  ],
+  "features": [
+    "beta-ui"
+  ],
+  "homeBanner": {
+    "enabled": true,
+    "imageUrl": "https://assets.soundrealms.com/banner.png",
+    "imageVersion": "abc123",
+    "actionUrl": "https://soundrealms.com/offer"
+  },
+  "collectorCardAssets": {
+    "cards": [
+      {
+        "id": "lw_axe",
+        "imageUrl": "https://assets.soundrealms.com/app/collector-cards/prod/lw_axe/101a.png",
+        "imageVersion": "101a"
+      }
+    ]
+  }
+}

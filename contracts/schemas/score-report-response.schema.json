@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sound-realms/contracts/score-report-response",
+  "title": "Score report response",
+  "description": "Response of the report-score endpoints. 'status' is repeated in the body, as legacy clients read it from there.",
+  "x-contract-version": 1,
+  "type": "object",
+  "required": [
+    "message",
+    "status"
+  ],
+  "properties": {
+    "message": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        200,
+        500
+      ]
+    }
+  }
+}

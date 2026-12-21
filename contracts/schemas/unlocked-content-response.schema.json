@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sound-realms/contracts/unlocked-content-response",
+  "title": "GET /unlocked-content response",
+  "description": "Raw entitlement items for the authenticated user.",
+  "x-contract-version": 1,
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "$ref": "entitlement-item"
+      }
+    }
+  }
+}

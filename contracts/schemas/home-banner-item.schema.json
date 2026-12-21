@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sound-realms/contracts/home-banner-item",
+  "title": "app-config home-banner item",
+  "description": "DynamoDB item (key 'home-banner') in app-config-{stage}. Producer: admin tool home banner editor; consumer: unlocked-content-service, which only forwards the banner when enabled with an https image and a version, and otherwise returns {enabled:false} or omits it.",
+  "x-contract-version": 1,
+  "type": "object",
+  "required": [
+    "key",
+    "enabled"
+  ],
+  "properties": {
+    "key": {
+      "const": "home-banner"
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "imageUrl": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "imageVersion": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "actionUrl": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "updatedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updatedBy": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

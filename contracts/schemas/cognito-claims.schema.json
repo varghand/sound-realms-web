@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sound-realms/contracts/cognito-claims",
+  "title": "Cognito authorizer claims",
+  "description": "Claims the services read from requestContext.authorizer.claims. Producer: Cognito user pool (via API Gateway). Consumers: every authenticated service. 'email' is read by unlocked-content, activation and IAP services; 'cognito:username' by activation, highscore, game-state, character and account-data.",
+  "x-contract-version": 1,
+  "type": "object",
+  "required": [
+    "email",
+    "cognito:username"
+  ],
+  "properties": {
+    "email": {
+      "type": "string",
+      "minLength": 3,
+      "pattern": "^[^@\\s]+@[^@\\s]+$"
+    },
+    "cognito:username": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sub": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
