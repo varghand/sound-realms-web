@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from "vue-router";
 
-import { trackRouter } from "vue-gtag-next";
+import { trackRouter } from "./analytics";
 import NewCheckout from "./shop/NewCheckout.vue";
 import Success from "./shop/Success.vue";
 import Cancel from "./shop/Cancel.vue";

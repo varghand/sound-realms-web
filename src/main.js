@@ -7,6 +7,7 @@ import App from "./App.vue";
 import router from "./router";
 import config from "./config";
 import { initMonitoring } from "./monitoring";
+import { GA_ID, analyticsEnabled } from "./analytics";
 
 import { library } from "@fortawesome/fontawesome-svg-core";
 import {
@@ -56,8 +57,10 @@ app
   .use(router)
   .use(store)
   .use(VueGtag, {
+    // Nothing is loaded or sent to Google until the visitor accepts analytics.
+    isEnabled: analyticsEnabled(),
     property: {
-      id: "G-J9XKGMD9SC",
+      id: GA_ID,
       params: {
         send_page_view: false,
       },
