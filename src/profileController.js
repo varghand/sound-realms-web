@@ -29,7 +29,7 @@ const helpers = {
       const user = await getCurrentUser();
       return user;
     } catch (error) {
-      console.log("error signing in", error);
+      console.error("error signing in", error);
       throw error;
     }
   },
@@ -40,7 +40,7 @@ const helpers = {
       user.idToken = await this.getIdToken();
       return user;
     } catch (err) {
-      console.log(err);
+      console.error(err);
       await this.handleSignOut();
       return null;
     }
@@ -50,7 +50,7 @@ const helpers = {
       const { idToken } = (await fetchAuthSession()).tokens ?? {};
       return idToken.toString();
     } catch (err) {
-      console.log(err);
+      console.error(err);
       return "";
     }
   },
@@ -59,7 +59,7 @@ const helpers = {
       const { idToken } = (await fetchAuthSession()).tokens ?? {};
       return idToken.payload.email;
     } catch (err) {
-      console.log(err);
+      console.error(err);
       return "";
     }
   },
@@ -76,33 +76,30 @@ const helpers = {
           autoSignIn: true,
         },
       });
-      console.log(signupResult);
       return signupResult.user;
     } catch (error) {
-      console.log("error signing up:", error);
+      console.error("error signing up:", error);
       throw error;
     }
   },
   async confirmSignUp({ username, confirmationCode }) {
     try {
-      const result = await confirmSignUp({
+      await confirmSignUp({
         username: username.trim(),
         confirmationCode: confirmationCode.trim(),
       });
-      console.log(result);
     } catch (error) {
-      console.log("error confirming sign up", error);
+      console.error("error confirming sign up", error);
       throw error;
     }
   },
   async resendSignUpCode(username) {
     try {
-      const result = await resendSignUpCode({
+      await resendSignUpCode({
         username: username.trim(),
       });
-      console.log(result);
     } catch (error) {
-      console.log("error resending signup code", error);
+      console.error("error resending signup code", error);
       throw error;
     }
   },
@@ -110,7 +107,7 @@ const helpers = {
     try {
       await signOut();
     } catch (error) {
-      console.log("error signing out: ", error);
+      console.error("error signing out: ", error);
     }
   },
   async sendPasswordResetCode(username) {
@@ -121,7 +118,7 @@ const helpers = {
     try {
       await resetPassword({ username: username.trim() });
     } catch (error) {
-      console.log(error.message);
+      console.error(error.message);
       if (error.message.includes("no registered/verified email")) {
         throw new Error("CONFIRM_SIGN_UP", { cause: error });
       }
@@ -140,7 +137,7 @@ const helpers = {
         newPassword: newPassword.trim(),
       });
     } catch (error) {
-      console.log(error);
+      console.error(error);
       throw error;
     }
   },
@@ -148,7 +145,7 @@ const helpers = {
     try {
       await deleteUser();
     } catch (error) {
-      console.log(error);
+      console.error(error);
       throw error;
     }
   }

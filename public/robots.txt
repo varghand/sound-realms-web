@@ -2,3 +2,5 @@ User-agent: *
 Disallow: /account
 Disallow: /checkout
 Disallow: /shop
+
+Sitemap: https://web.soundrealms.com/sitemap.xml
