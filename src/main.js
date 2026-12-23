@@ -30,6 +30,11 @@ Amplify.configure({
 
 const vuexLocal = new VuexPersistence({
   storage: window.localStorage,
+  // Never persist the ID token or email; fetch them from the auth session on demand.
+  reducer: (state) => ({
+    ...state,
+    user: state.user ? { username: state.user.username, userId: state.user.userId } : null,
+  }),
 });
 
 const store = createStore({

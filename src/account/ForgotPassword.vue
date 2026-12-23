@@ -208,7 +208,7 @@ export default {
         this.loading = false;
         this.state = "STEP_2";
       } catch (error) {
-        console.log(error);
+        console.error(error);
         if (error.message === "CONFIRM_SIGN_UP") {
           await this.resendConfirmationCode();
           this.state = "CONFIRM";
@@ -243,7 +243,6 @@ export default {
       }
     },
     async resendConfirmationCode() {
-      console.log("Resending confirmation code");
       await profileController.resendSignUpCode(this.username);
       this.loading = false;
     },
@@ -261,7 +260,7 @@ export default {
         this.state = 'RESET_PW_AFTER_CONFIRMING_EMAIL';
       } catch (error) {
         this.loading = false;
-        console.log(error);
+        console.error(error);
         const errorMessage = error.toString();
         if (errorMessage.includes("CodeMismatchException")) {
           this.error = "Invalid verification code";
