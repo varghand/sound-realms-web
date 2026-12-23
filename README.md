@@ -22,6 +22,19 @@ Netlify deploy context, set any of `VITE_API_CHECKOUT_URL`,
 `VITE_COGNITO_REGION`.
 Error reporting (Sentry) is off unless `VITE_SENTRY_DSN` is set; `VITE_SENTRY_ENVIRONMENT` is optional.
 
+## Analytics and privacy
+
+Decision: Google Analytics 4 stays, but only with consent. Nothing is loaded from
+Google and no cookies are set until the visitor accepts the banner
+(`src/components/ConsentBanner.vue`); the choice is stored in `localStorage` and
+can be changed from the "Cookie settings" link in the footer. Page views are never
+sent for `/account*`, `/checkout/*`, `/shop/success` and `/shop/cancel`
+(`src/analytics.js`). Every page links to the privacy policy (hosted on the
+Shopify site) and a support contact (`src/components/LegalLinks.vue`, `src/legal.js`).
+Whether a legal review approved this setup is not recorded here; confirm with the
+product owner. To drop analytics entirely, remove `vue-gtag-next`, `src/analytics.js`
+and the consent components.
+
 For monitoring, alerting and rollback steps see [docs/runbook.md](docs/runbook.md).
 
 ## Project setup
