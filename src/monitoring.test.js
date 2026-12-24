@@ -11,6 +11,22 @@ import { createRouter, createMemoryHistory } from "vue-router";
 import { beforeSend, captureError, initMonitoring } from "./monitoring";
 
 describe("monitoring", () => {
+  it("initialises Sentry with the app, so component errors are reported, and the release", async () => {
+    vi.resetModules();
+    vi.doMock("./config", () => ({
+      default: { sentry: { dsn: "https://k@o.ingest.de.sentry.io/1", environment: "production", release: "abc123" } },
+    }));
+    const SentryMock = await import("@sentry/vue");
+    const { initMonitoring: init } = await import("./monitoring");
+    const app = {};
+    init(app, {});
+
+    expect(SentryMock.init).toHaveBeenCalledWith(
+      expect.objectContaining({ app, release: "abc123", environment: "production" }),
+    );
+    vi.doUnmock("./config");
+  });
+
   it("does nothing when no DSN is configured", () => {
     initMonitoring({}, {});
     captureError(new Error("x"), "checkout");

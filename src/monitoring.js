@@ -27,15 +27,18 @@ export function beforeSend(event, hint) {
   return event;
 }
 
+// Sentry's Vue integration (enabled by passing `app`) installs
+// app.config.errorHandler, so errors thrown in components are reported.
 // Sentry is opt-in: without VITE_SENTRY_DSN (local dev, previews that don't set
 // it) nothing is initialised and captureError is a no-op.
 export function initMonitoring(app, router) {
-  const { dsn, environment } = config.sentry;
+  const { dsn, environment, release } = config.sentry;
   if (!dsn) return;
   Sentry.init({
     app,
     dsn,
     environment,
+    release: release || undefined,
     // Never attach IPs, cookies or user details; checkout involves emails.
     sendDefaultPii: false,
     integrations: [Sentry.browserTracingIntegration({ router })],

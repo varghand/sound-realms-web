@@ -29,6 +29,7 @@ The exact target hosts are in `public/_redirects` and `src/config.js`.
 ## Monitoring
 
 - **Errors:** Sentry `sound-realms-web`. Handled errors in the account and checkout flows are reported through `captureError`; PII is not sent.
+- **Releases and source maps:** events are tagged with the deploy's commit SHA. With `SENTRY_AUTH_TOKEN` set as a Netlify build secret, the production build creates the release and uploads source maps to `cosmotech-5x/sound-realms-web` (region `de.sentry.io`). Without it the upload is skipped silently, so check Sentry > Releases after a deploy if stack traces look minified.
 - **Uptime:** an external check should poll `https://web.soundrealms.com/` and the three `/api/*` proxies and be registered as health targets in Command UI. An unauthenticated request to a proxy returns an API-level error (not a Netlify 404 or 5xx), which is enough to show the proxy is wired up.
 - **Alert route:** Sentry alert rules and uptime failures should notify the site owner. Keep the owner and rule names here when set up.
 

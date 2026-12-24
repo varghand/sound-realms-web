@@ -21,6 +21,7 @@ Netlify deploy context, set any of `VITE_API_CHECKOUT_URL`,
 `VITE_COGNITO_USER_POOL_CLIENT_ID`, `VITE_COGNITO_USER_POOL_ID` and
 `VITE_COGNITO_REGION`.
 Error reporting (Sentry) is off unless `VITE_SENTRY_DSN` is set; `VITE_SENTRY_ENVIRONMENT` is optional.
+Events carry the deployed commit (Netlify `COMMIT_REF`) as their release. If the build secret `SENTRY_AUTH_TOKEN` is set, the build also creates that release in Sentry and uploads source maps (the maps are removed from `dist/` afterwards); without it the build is unchanged.
 
 ## Analytics and privacy
 
