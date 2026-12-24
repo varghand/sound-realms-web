@@ -17,6 +17,10 @@ const config = {
     // Empty disables error reporting entirely.
     dsn: env.VITE_SENTRY_DSN || "",
     environment: env.VITE_SENTRY_ENVIRONMENT || env.MODE,
+    // Commit SHA of the deploy (injected by vite.config.js from Netlify's
+    // COMMIT_REF); must match the release the source maps are uploaded under.
+    // Empty when unknown (local dev), which leaves events without a release.
+    release: typeof __SENTRY_RELEASE__ === "string" ? __SENTRY_RELEASE__ : "",
   },
   cognito: {
     userPoolClientId:
